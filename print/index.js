@@ -1,49 +1,20 @@
 const puppeteer = require('puppeteer');
-
-let {
-    path,
-    url,
-    printBackground,
-    displayHeaderFooter
-
-} = process.env;
-
+const {path, url} = process.env;
 (async () => {
-
-    if( path===undefined ){
-        console.error("path cli param is undefined");
-        process.exit();
-    }
-    if( url===undefined ){
-        console.error("url cli param is undefined");
-        process.exit();
-    }
-
-    printBackground = printBackground===undefined ? true : printBackground;
-    displayHeaderFooter = displayHeaderFooter===undefined ? false : displayHeaderFooter;
-
-    console.log({
-        path:`../path/${path}`,
-        url,
-        printBackground,
-        displayHeaderFooter
-    });
-
-    const browser = await puppeteer.launch({
-      executablePath: "chromium",
-      headless: true,
-    });
+  if (!path || !url) throw new Error('Set path and url for PDF export');
+  const browser = await puppeteer.launch({
+    executablePath: process.env.CHROMIUM_PATH || 'chromium', headless: true,
+  });
+  try {
     const page = await browser.newPage();
-  
-    await page.goto(url);
-
-    const print_options = {
-        path,
-        printBackground,
-        displayHeaderFooter
-    };
-
-    await page.pdf(print_options);
-
-    await browser.close();
-})();
+    await page.goto(url, {waitUntil: 'networkidle0'});
+    await page.evaluate(() => document.fonts.ready);
+    await page.pdf({
+      path, format: 'Letter', printBackground: true, preferCSSPageSize: true,
+      displayHeaderFooter: true,
+      headerTemplate: '<div></div>',
+      footerTemplate: '<div style="font-family:Arial;font-size:7px;width:100%;text-align:right;margin:0 48px">Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',
+      margin: {top: '.55in', bottom: '.45in', left: '.78in', right: '.7in'},
+    });
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
