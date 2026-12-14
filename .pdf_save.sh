@@ -1,27 +1,29 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-# THIS REQUIRES THE BUILD TO HAVE ALREADY HAPPEN
+export path="./pdf/AndrewBrantleyResume.pdf"
+export url="http://127.0.0.1:9999"
 
-export path="./pdf/AndrewBrantleyResume.pdf" 
-export build_dir="file://$PWD/dist/"
-export url="http://localhost:9999" 
+npm run build
 
-# make back up of current build folder
-# rm -rf .dist.bk
-# mv dist .dist.bk
+# Serve locally with the already installed Vite; no container runtime is needed.
+server_log=$(mktemp)
+node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 9999 --strictPort >"$server_log" 2>&1 &
+server_pid=$!
+cleanup() {
+    kill "$server_pid" 2>/dev/null || true
+    wait "$server_pid" 2>/dev/null || true
+    rm -f "$server_log"
+}
+trap cleanup EXIT
 
-# build with fs aware routing
-# PUBLIC_URL="$build_dir" npm run build &&
-npm run build &&
-
-podman rm -f pdf_builder
-trap 'podman rm -f pdf_builder' EXIT
-podman run --name pdf_builder -p 9999:9999 -v .:/host -d node:latest npx serve /host/dist -p 9999 --no-port-switching
-# start_pid="$!"
-# echo "$start_pid"
 ready=false
 for i in {1..120}; do
+    if ! kill -0 "$server_pid" 2>/dev/null; then
+        cat "$server_log"
+        echo "HTTP server exited before becoming ready" >&2
+        exit 1
+    fi
     if curl -fsS "$url" >/dev/null 2>&1; then
         ready=true
         break
@@ -29,17 +31,12 @@ for i in {1..120}; do
     sleep 1
 done
 if [ "$ready" != true ]; then
-    podman logs pdf_builder
+    cat "$server_log"
     echo "HTTP server failed to become ready" >&2
     exit 1
 fi
+
 mkdir -p pdf
-
-# use print to pdf node module 
 node print/index.js
-cp $path "./pdf/resume.pdf"
-
-echo "saved to $path"
-
-# replace build folder with previous content 
-# mv .dist.bk dist
+cp "$path" ./pdf/resume.pdf
+printf 'saved to %s\n' "$path"

@@ -23,7 +23,6 @@
                   git
                   nodejs_24
                   openssh
-                  podman
                   chromium
                 ];
                 text = ''
