@@ -19,54 +19,13 @@ function BulletList({ items, className = "" }) {
   );
 }
 
-function competencyRows(group) {
-  // Explicit bullets preserve commas within a competency instead of splitting them.
-  if (Array.isArray(group.content) === true) {
-    return group.content;
-  }
-  // Keep the JSON content intact while pairing related skills for the reference layout.
-  // Commas inside parenthetical qualifiers belong to a single skill.
-  const tokens = group.content.split(/, (?![^()]*\))/);
-  switch (group.label) {
-    case "Cloud":
-      return [
-        tokens[0],
-        tokens.slice(1, 3).join(" & "),
-        tokens.slice(3, 5).join(" & "),
-        tokens.slice(5, 7).join(" & "),
-        tokens.slice(7, 9).join(" & "),
-        tokens[9],
-      ];
-    case "Languages":
-      return [
-        tokens[0],
-        tokens[3],
-        tokens.slice(1, 3).join(" & "),
-        ...tokens.slice(4),
-      ];
-    case "Technologies":
-      return [
-        [tokens[0], ...tokens.slice(6, 8)]
-          .join(", ")
-          .replace(", Agile", " & Agile"),
-        tokens.slice(1, 3).join(" & "),
-        tokens[3],
-        tokens.slice(4, 6).join(" & "),
-        tokens.slice(8, 10).join(" & "),
-        ...tokens.slice(10),
-      ];
-    default:
-      return tokens;
-  }
-}
-
 function Competencies({ groups }) {
   return (
     <div className="competencies">
       {groups.map((group) => (
         <div key={group.label}>
-          <h3>{group.label === "Cloud" ? "Cloud & Platforms" : group.label}</h3>
-          <BulletList items={competencyRows(group)} />
+          <h3>{group.label}</h3>
+          <BulletList items={group.content} />
         </div>
       ))}
     </div>
