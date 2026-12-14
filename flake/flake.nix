@@ -16,7 +16,7 @@
             let
               runner = pkgs.writeShellApplication {
                 name = "resume-${command}";
-                runtimeInputs = [ pkgs.chromium ];
+                runtimeInputs = [ pkgs.chromium pkgs.nodejs pkgs.git pkgs.curl ];
                 text = ''
                   # Run against the writable checkout, not the flake's store snapshot.
                   cd "$(git rev-parse --show-toplevel)"
