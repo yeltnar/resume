@@ -1,25 +1,22 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-# THIS REQUIRES THE BUILD TO HAVE ALREADY HAPPEN
+export path="./pdf/AndrewBrantleyResume.pdf"
+export url="http://127.0.0.1:9999"
 
-export path="./pdf/AndrewBrantleyResume.pdf" 
-export build_dir="file://$PWD/dist/"
-export url="http://localhost:9999" 
+npm run build
 
-# make back up of current build folder
-# rm -rf .dist.bk
-# mv dist .dist.bk
+# Keep the static server and its dependencies in a versioned container.
+# Use the host's Podman so its rootless storage/runtime configuration is respected.
+container_id=$(podman run --rm -d -p 127.0.0.1:9999:9999 \
+    -v "$PWD/dist:/site:ro" \
+    docker.io/library/caddy:2.10.2-alpine \
+    caddy file-server --root /site --listen :9999)
+cleanup() {
+    podman rm -f "$container_id" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
 
-# build with fs aware routing
-# PUBLIC_URL="$build_dir" npm run build &&
-npm run build &&
-
-podman rm -f pdf_builder
-trap 'podman rm -f pdf_builder' EXIT
-podman run --name pdf_builder -p 9999:9999 -v .:/host -d node:latest npx serve /host/dist -p 9999 --no-port-switching
-# start_pid="$!"
-# echo "$start_pid"
 ready=false
 for i in {1..120}; do
     if curl -fsS "$url" >/dev/null 2>&1; then
@@ -29,17 +26,12 @@ for i in {1..120}; do
     sleep 1
 done
 if [ "$ready" != true ]; then
-    podman logs pdf_builder
+    podman logs "$container_id"
     echo "HTTP server failed to become ready" >&2
     exit 1
 fi
+
 mkdir -p pdf
-
-# use print to pdf node module 
 node print/index.js
-cp $path "./pdf/resume.pdf"
-
-echo "saved to $path"
-
-# replace build folder with previous content 
-# mv .dist.bk dist
+cp "$path" ./pdf/resume.pdf
+printf 'saved to %s\n' "$path"

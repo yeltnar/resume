@@ -1,105 +1,95 @@
-import React from 'react';
+import React from "react";
+import "./style.css";
 
-import './style.css'
+const headings = {
+  "Professional Summary": "Executive Summary",
+  Skills: "Core Competencies",
+  "Work Experience": "Professional Experience",
+  Achievements: "Accomplishments",
+};
+const formatDate = (value) => value.replace(/\s*[-–]\s*/g, " – ");
 
-function Section(props){
+function BulletList({ items, className = "" }) {
+  return (
+    <ul className={className}>
+      {items.map((item, index) => (
+        <li key={index}>{item}</li>
+      ))}
+    </ul>
+  );
+}
 
-    if( props.skip === true ){
-      return (<></>);
-    }
-
-    return (
-        <div className="section">
-            {/* <div>{JSON.stringify(props,null,2)}</div> */}
-            <SectionTitle></SectionTitle>
-            <SectionContent></SectionContent>
+function Competencies({ groups }) {
+  return (
+    <div className="competencies">
+      {groups.map((group) => (
+        <div key={group.label}>
+          <h3>{group.label}</h3>
+          <BulletList items={group.content} />
         </div>
-    );
-
-    function SectionTitle(){
-        return (<div  className="section-title">{props.title}</div>);
-    }
-    function SectionContent(){
-
-        const {content} = props;
-
-        let to_return = content.map((single_content,i)=>{
-
-            let single_to_return;
-
-            if(single_content.type==="plain"){
-                
-                single_to_return = single_content.data.map((cur,i)=>{
-                    return <div dangerouslySetInnerHTML={{__html:cur}} key={i}/>;
-                });
-            }else if(single_content.type==="label-content"){
-                
-                single_to_return = single_content.data.reduce((acc, cur, i) => {
-                    let content = Array.isArray(cur.content) ? contentArrToList(cur.content) : cur.content;
-
-                    acc.push((
-                        <React.Fragment>
-                            <div fmd="fmd" className="label">{cur.label}:</div>
-                            <div className="content">{content}</div>
-                        </React.Fragment>
-                    ));
-                    return acc
-                }, []);
-
-                single_to_return = (<div className="label-content">{single_to_return}</div>);
-
-            }else if(single_content.type==="plain-date"){
-
-                single_to_return = (
-                    <span className="plain-date-holder">
-                        <span className="title">{single_content.data[0]}</span>
-                        <span className="date">{single_content.date || "ADD A DATE"}</span>
-                    </span>
-                );
-            }else if(single_content.type==="achievement-date"){
-
-                single_to_return = (
-                    <span className="plain-date-holder achievement-date-holder">
-                        <div className="title">{single_content.data[0]}</div>
-                        <div className="date">{single_content.date || "ADD A DATE"}</div>
-                    </span>
-                );
-
-            }else if(single_content.type==="bullet"){
-
-                single_to_return = single_content.data.map((cur,i)=>{
-                    return (
-                        <li key={i}>{cur}</li>
-                    );
-                });
-
-                single_to_return = <div className="bullet_container">{single_to_return}</div>
-
-            }else{
-                console.log(JSON.stringify(single_content,null,2));
-                debugger
-                single_to_return = JSON.stringify(single_content,null,2)
-            }
-
-            // return <span key={i}>{single_to_return}</span>;
-            return single_to_return;
-
-        });
-
-        return (<div className="section-content">{to_return}</div>);
-
-        function subSection(){
-            
-        }
-    }
+      ))}
+    </div>
+  );
 }
 
-function contentArrToList(content){
-  const x = content.map(( cur, i, arr )=>{
-    return (<li>{cur}</li>);
-  });
-  return x;
-  return content.join(". ")
+function renderEntry(entry, summary) {
+  switch (entry.type) {
+    case "plain":
+      // Split only sentence boundaries; preserve trailing text and abbreviations.
+      return summary === true ? (
+        <BulletList
+          items={entry.data.flatMap((text) =>
+            text.split(/(?<=[.!?])\s+(?=[A-Z])/),
+          )}
+        />
+      ) : (
+        entry.data.map((text, index) => <p key={index}>{text}</p>)
+      );
+    case "label-content":
+      return <Competencies groups={entry.data} />;
+    case "bullet":
+      return <BulletList items={entry.data} className="experience-bullets" />;
+    default:
+      return (
+        <h3 className="dated-entry">
+          {formatDate(entry.date)}: {entry.data[0]}
+        </h3>
+      );
+  }
 }
 
-export {Section}
+export function Section({ title, content, skip }) {
+  if (skip === true) {
+    return null;
+  }
+  const achievements = title === "Achievements";
+  // The reference places the patent before the achievement award.
+  const entries =
+    achievements === true
+      ? [content[0], content[1], content[3], content[2], content[4]]
+      : content;
+  return (
+    <section className={`section ${title.toLowerCase().replaceAll(" ", "-")}`}>
+      <h2>{headings[title] ?? title}</h2>
+      {achievements === true ? (
+        <BulletList
+          items={entries.map((entry) => (
+            <>
+              <strong>{entry.data[0]}:</strong> <em>{entry.date}</em>
+              {entry.description === undefined ? null : ` — ${entry.description}`}
+            </>
+          ))}
+        />
+      ) : (
+        entries.map((entry, index) => (
+          <React.Fragment key={index}>
+            {renderEntry(
+              entry,
+              title === "Professional Summary",
+            )}
+          </React.Fragment>
+        ))
+      )}
+    </section>
+  );
+}

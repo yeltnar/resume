@@ -1,49 +1,32 @@
-const puppeteer = require('puppeteer');
+const puppeteer = require("puppeteer");
+const { path, url } = process.env;
 
-let {
-    path,
-    url,
-    printBackground,
-    displayHeaderFooter
-
-} = process.env;
-
-(async () => {
-
-    if( path===undefined ){
-        console.error("path cli param is undefined");
-        process.exit();
-    }
-    if( url===undefined ){
-        console.error("url cli param is undefined");
-        process.exit();
-    }
-
-    printBackground = printBackground===undefined ? true : printBackground;
-    displayHeaderFooter = displayHeaderFooter===undefined ? false : displayHeaderFooter;
-
-    console.log({
-        path:`../path/${path}`,
-        url,
-        printBackground,
-        displayHeaderFooter
-    });
-
-    const browser = await puppeteer.launch({
-      executablePath: "chromium",
-      headless: true,
-    });
+async function exportResume() {
+  if (path === undefined || path === "" || url === undefined || url === "") {
+    throw new Error("Set path and url for PDF export");
+  }
+  const browser = await puppeteer.launch({
+    executablePath: process.env.CHROMIUM_PATH ?? "chromium",
+    headless: true,
+  });
+  try {
     const page = await browser.newPage();
-  
-    await page.goto(url);
-
-    const print_options = {
-        path,
-        printBackground,
-        displayHeaderFooter
-    };
-
-    await page.pdf(print_options);
-
+    await page.goto(url, { waitUntil: "networkidle0" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.pdf({
+      path,
+      format: "Letter",
+      printBackground: process.env.printBackground !== "false",
+      preferCSSPageSize: true,
+      displayHeaderFooter: false,
+      margin: { top: ".55in", bottom: ".45in", left: ".78in", right: ".7in" },
+    });
+  } finally {
     await browser.close();
-})();
+  }
+}
+
+exportResume().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

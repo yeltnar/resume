@@ -2,6 +2,7 @@
   "contact": {
     "name": "Andrew Brantley",
     "email": "resume@andbrant.com",
+    "linkedin": "https://www.linkedin.com/in/drewbrantley",
     "website": {
       "text": "hi.andbrant.com",
       "link": "https://hi.andbrant.com"
@@ -49,6 +50,7 @@
           "type": "bullet",
           "data": [
             "Partnered with customers and sales teams to design tailored technical pilots that supported $100K–$1M+ engagements",
+            "Demonstrated IBM enterprise software to highlight its strengths against customer need focusing on Maximo, App Connect, and API Connect",
             "Led team initiatives to prioritize and delegate tasks based on strategic client impact and the probability of increasing revenue",
             "Orchestrated the deployment of OpenShift, IBM Cloud Paks, and open source technologies to facilitate high-stakes POCs and pilots",
             "Engineered custom front ends, web servers, and complex integration components to seamlessly align off-the-shelf products with unique customer requirements using React, Node.js, and Python",
@@ -121,16 +123,44 @@
           "type": "label-content",
           "data": [
             {
-              "label": "Cloud",
-              "content": "Linux (server, desktop), OpenShift, Kubernetes, Podman, Docker, Proxmox, QEMU, IBM Cloud, IBM Cloud Paks, Azure"
+              "label": "AI & Technical Leadership",
+              "content": [
+                "AI chatbots for natural-language data queries",
+                "Vector search (Azure Cosmos DB)",
+                "AI agents for test automation (Pi Agent)",
+                "AI agent integration & interoperability (MCP & A2A)",
+                "Technical pilots & proofs of concept",
+                "Team leadership & mentoring",
+                "Customer & stakeholder partnership"
+              ]
             },
             {
-              "label": "Languages",
-              "content": "JavaScript (TS, Node.js, browser), HTML, CSS, React, Python, Nix, Lua"
+              "label": "Full Stack Engineering",
+              "content": [
+                "Python (Flask, FastAPI)",
+                "React, TypeScript & JavaScript (TS, Node.js, browser)",
+                "Node.js, HTML & CSS",
+                "REST APIs & enterprise integration",
+                "Unit, integration & acceptance testing",
+                "Git, GitHub Actions, CI/CD & Agile",
+                "Nix & Lua",
+                "vim & IPFS"
+              ]
             },
             {
-              "label": "Technologies",
-              "content": "Git, CouchDB/Cloudant, MongoDB, Cosmos DB, MQTT, Kafka, CI/CD, Agile, vim, IPFS, Nebula (Defined Networking), Pi Agent"
+              "label": "Cloud, Data & Platform",
+              "content": [
+                "Microsoft Azure & IBM Cloud",
+                "Docker & Podman",
+                "Kubernetes, OpenShift & IBM Cloud Paks",
+                "Maximo, App Connect & API Connect",
+                "Terraform & Ansible",
+                "Linux administration (server, desktop)",
+                "MongoDB, Cosmos DB, CouchDB/Cloudant",
+                "Kafka, MQ & MQTT",
+                "Proxmox & QEMU",
+                "Nebula (Defined Networking)"
+              ]
             }
           ]
         }
@@ -170,14 +200,16 @@
           "data": [
             "Outstanding Technical Achievement Award"
           ],
-          "date": "May 16, 2019"
+          "date": "May 16, 2019",
+          "description": "Recognized by IBM for consistently demonstrating technical thought leadership and contributing to the successful delivery of complex technical solutions."
         },
         {
           "type": "achievement-date",
           "data": [
             "U.S. patent filed (US20230169272A1)"
           ],
-          "date": "November 2021"
+          "date": "November 2021",
+          "description": "Turn expert discussions into audience-tailored presentations, guide presenters in real time, and use audience feedback to improve future delivery"
         },
         {
           "type": "achievement-date",
