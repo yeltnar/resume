@@ -114,7 +114,13 @@ export function Section({ title, content, skip }) {
       <h2>{headings[title] ?? title}</h2>
       {achievements === true ? (
         <BulletList
-          items={entries.map((entry) => `${entry.data[0]}: ${entry.date}`)}
+          items={entries.map((entry) => {
+            const heading = `${entry.data[0]}: ${entry.date}`;
+            if (entry.description === undefined) {
+              return heading;
+            }
+            return `${heading} — ${entry.description}`;
+          })}
         />
       ) : (
         entries.map((entry, index) => (
