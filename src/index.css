@@ -1,18 +1,6 @@
-@font-face {
-  font-family: "DM Sans";
-  src: url("/fonts/dm-sans-regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "DM Sans";
-  src: url("/fonts/dm-sans-bold.ttf") format("truetype");
-  font-weight: 700;
-  font-display: swap;
-}
 body {
   margin: 0;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 9pt;
   color: #222;
   background: #eee;
