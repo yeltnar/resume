@@ -18,10 +18,7 @@ async function exportResume() {
       format: "Letter",
       printBackground: process.env.printBackground !== "false",
       preferCSSPageSize: true,
-      displayHeaderFooter: process.env.displayHeaderFooter !== "false",
-      headerTemplate: "<div></div>",
-      footerTemplate:
-        '<div style="font-family:Arial;font-size:7px;width:100%;text-align:right;margin:0 48px">Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',
+      displayHeaderFooter: false,
       margin: { top: ".55in", bottom: ".45in", left: ".78in", right: ".7in" },
     });
   } finally {
