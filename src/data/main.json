@@ -153,11 +153,11 @@
                 "Microsoft Azure & IBM Cloud",
                 "Docker & Podman",
                 "Kubernetes, OpenShift & IBM Cloud Paks",
-                "Maximo, App Connect, API Connect, MQ, Kafka & MQTT",
+                "Maximo, App Connect & API Connect",
                 "Terraform & Ansible",
                 "Linux administration (server, desktop)",
                 "MongoDB, Cosmos DB, CouchDB/Cloudant",
-                "Kafka & MQTT",
+                "Kafka, MQ & MQTT",
                 "Proxmox & QEMU",
                 "Nebula (Defined Networking)"
               ]
