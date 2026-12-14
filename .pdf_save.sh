@@ -6,24 +6,19 @@ export url="http://127.0.0.1:9999"
 
 npm run build
 
-# Serve locally with the already installed Vite; no container runtime is needed.
-server_log=$(mktemp)
-node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 9999 --strictPort >"$server_log" 2>&1 &
-server_pid=$!
+# Keep the static server and its dependencies in a versioned container.
+# Use the host's Podman so its rootless storage/runtime configuration is respected.
+container_id=$(podman run --rm -d -p 127.0.0.1:9999:9999 \
+    -v "$PWD/dist:/site:ro" \
+    docker.io/library/caddy:2.10.2-alpine \
+    caddy file-server --root /site --listen :9999)
 cleanup() {
-    kill "$server_pid" 2>/dev/null || true
-    wait "$server_pid" 2>/dev/null || true
-    rm -f "$server_log"
+    podman rm -f "$container_id" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
 ready=false
 for i in {1..120}; do
-    if ! kill -0 "$server_pid" 2>/dev/null; then
-        cat "$server_log"
-        echo "HTTP server exited before becoming ready" >&2
-        exit 1
-    fi
     if curl -fsS "$url" >/dev/null 2>&1; then
         ready=true
         break
@@ -31,7 +26,7 @@ for i in {1..120}; do
     sleep 1
 done
 if [ "$ready" != true ]; then
-    cat "$server_log"
+    podman logs "$container_id"
     echo "HTTP server failed to become ready" >&2
     exit 1
 fi

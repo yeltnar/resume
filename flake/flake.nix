@@ -16,20 +16,11 @@
             let
               runner = pkgs.writeShellApplication {
                 name = "resume-${command}";
-                runtimeInputs = with pkgs; [
-                  bash
-                  coreutils
-                  curl
-                  git
-                  nodejs_24
-                  openssh
-                  chromium
-                ];
+                runtimeInputs = [ pkgs.chromium ];
                 text = ''
                   # Run against the writable checkout, not the flake's store snapshot.
                   cd "$(git rev-parse --show-toplevel)"
                   export CHROMIUM_PATH="${pkgs.chromium}/bin/chromium"
-                  export PUPPETEER_SKIP_DOWNLOAD=true
                   exec npm run ${command} -- "$@"
                 '';
               };
