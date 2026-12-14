@@ -121,16 +121,43 @@
           "type": "label-content",
           "data": [
             {
-              "label": "Cloud",
-              "content": "Linux (server, desktop), OpenShift, Kubernetes, Podman, Docker, Proxmox, QEMU, IBM Cloud, IBM Cloud Paks, Azure"
+              "label": "AI & Technical Leadership",
+              "content": [
+                "AI chatbots for natural-language data queries",
+                "Vector search (Azure Cosmos DB)",
+                "AI agents for test automation (Pi Agent)",
+                "AI agent integration & interoperability (MCP & A2A)",
+                "Technical pilots & proofs of concept",
+                "Team leadership & mentoring",
+                "Customer & stakeholder partnership"
+              ]
             },
             {
-              "label": "Languages",
-              "content": "JavaScript (TS, Node.js, browser), HTML, CSS, React, Python, Nix, Lua"
+              "label": "Full Stack Engineering",
+              "content": [
+                "Python (Flask, FastAPI)",
+                "React, TypeScript & JavaScript (TS, Node.js, browser)",
+                "Node.js, HTML & CSS",
+                "REST APIs & enterprise integration",
+                "Unit, integration & acceptance testing",
+                "Git, GitHub Actions, CI/CD & Agile",
+                "Nix & Lua",
+                "vim & IPFS"
+              ]
             },
             {
-              "label": "Technologies",
-              "content": "Git, CouchDB/Cloudant, MongoDB, Cosmos DB, MQTT, Kafka, CI/CD, Agile, vim, IPFS, Nebula (Defined Networking), Pi Agent"
+              "label": "Cloud, Data & Platform",
+              "content": [
+                "Microsoft Azure & IBM Cloud",
+                "Docker & Podman",
+                "Kubernetes, OpenShift & IBM Cloud Paks",
+                "Terraform & Ansible",
+                "Linux administration (server, desktop)",
+                "MongoDB, Cosmos DB, CouchDB/Cloudant",
+                "Kafka & MQTT",
+                "Proxmox & QEMU",
+                "Nebula (Defined Networking)"
+              ]
             }
           ]
         }

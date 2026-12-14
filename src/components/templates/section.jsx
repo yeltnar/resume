@@ -1,5 +1,4 @@
 import React from "react";
-import { contact } from "../../data/main.json";
 import "./style.css";
 
 const headings = {
@@ -20,23 +19,11 @@ function BulletList({ items, className = "" }) {
   );
 }
 
-function ExperienceBullets({ items, continued }) {
-  if (continued === false) {
-    return <BulletList items={items} className="experience-bullets" />;
-  }
-  // The reference continues the final job after its first two bullets on page two.
-  return (
-    <>
-      <BulletList items={items.slice(0, 2)} className="experience-bullets" />
-      <div className="continuation">
-        {contact.name.toUpperCase()} <span>Continued...</span>
-      </div>
-      <BulletList items={items.slice(2)} className="experience-bullets" />
-    </>
-  );
-}
-
 function competencyRows(group) {
+  // Explicit bullets preserve commas within a competency instead of splitting them.
+  if (Array.isArray(group.content) === true) {
+    return group.content;
+  }
   // Keep the JSON content intact while pairing related skills for the reference layout.
   // Commas inside parenthetical qualifiers belong to a single skill.
   const tokens = group.content.split(/, (?![^()]*\))/);
@@ -86,7 +73,7 @@ function Competencies({ groups }) {
   );
 }
 
-function renderEntry(entry, continued, summary) {
+function renderEntry(entry, summary) {
   switch (entry.type) {
     case "plain":
       // Split only sentence boundaries; preserve trailing text and abbreviations.
@@ -102,7 +89,7 @@ function renderEntry(entry, continued, summary) {
     case "label-content":
       return <Competencies groups={entry.data} />;
     case "bullet":
-      return <ExperienceBullets items={entry.data} continued={continued} />;
+      return <BulletList items={entry.data} className="experience-bullets" />;
     default:
       return (
         <h3 className="dated-entry">
@@ -122,9 +109,6 @@ export function Section({ title, content, skip }) {
     achievements === true
       ? [content[0], content[1], content[3], content[2], content[4]]
       : content;
-  const lastBulletIndex = content
-    .map((entry) => entry.type)
-    .lastIndexOf("bullet");
   return (
     <section className={`section ${title.toLowerCase().replaceAll(" ", "-")}`}>
       <h2>{headings[title] ?? title}</h2>
@@ -137,7 +121,6 @@ export function Section({ title, content, skip }) {
           <React.Fragment key={index}>
             {renderEntry(
               entry,
-              title === "Work Experience" && index === lastBulletIndex,
               title === "Professional Summary",
             )}
           </React.Fragment>
