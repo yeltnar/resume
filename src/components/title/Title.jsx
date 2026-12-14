@@ -13,8 +13,9 @@ export function Title() {
         &lt;Senior Software &amp; Platform Engineer&gt;
       </div>
       <div className="contact-links">
-        <a href={contact.website.link}>{contact.website.text}</a>
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={`mailto:${contact.email}`}>Email: {contact.email}</a>
+        <a href={contact.linkedin}>LinkedIn: {contact.linkedin}</a>
+        <a href={contact.website.link}>Website: {contact.website.text}</a>
       </div>
     </header>
   );
