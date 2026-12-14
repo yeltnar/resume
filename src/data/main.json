@@ -50,6 +50,7 @@
           "type": "bullet",
           "data": [
             "Partnered with customers and sales teams to design tailored technical pilots that supported $100K–$1M+ engagements",
+            "Demonstrated IBM enterprise software to highlight its strengths against customer need focusing on Maximo, App Connect, and API Connect",
             "Led team initiatives to prioritize and delegate tasks based on strategic client impact and the probability of increasing revenue",
             "Orchestrated the deployment of OpenShift, IBM Cloud Paks, and open source technologies to facilitate high-stakes POCs and pilots",
             "Engineered custom front ends, web servers, and complex integration components to seamlessly align off-the-shelf products with unique customer requirements using React, Node.js, and Python",
@@ -152,6 +153,7 @@
                 "Microsoft Azure & IBM Cloud",
                 "Docker & Podman",
                 "Kubernetes, OpenShift & IBM Cloud Paks",
+                "Maximo, App Connect, API Connect, MQ, Kafka & MQTT",
                 "Terraform & Ansible",
                 "Linux administration (server, desktop)",
                 "MongoDB, Cosmos DB, CouchDB/Cloudant",
