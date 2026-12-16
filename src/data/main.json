@@ -36,7 +36,7 @@
           "data": [
             "Developed and integrated new Python APIs using Flask and FastAPI within large, established codebases, supported by comprehensive unit, integration, and acceptance testing empowered with AI agents",
             "Automated and maintained Azure Infrastructure with GitHub Actions and Terraform",
-            "Designed and developed an AI-powered proof of concept using Azure Cosmos DB and vector search to match product descriptions with inventory items, optimizing for cost, performance, and implementation effort"
+            "Designed and developed an AI-powered proof of concept using Azure Cosmos DB and vector search to match product descriptions with inventory items, optimizing for cost, performance, and implementation effort using LLMs, BM25 and Vector Search"
           ]
         },
         {
@@ -49,7 +49,7 @@
         {
           "type": "bullet",
           "data": [
-            "Partnered with customers and sales teams to design tailored technical pilots that supported $100K–$1M+ engagements",
+            "Partnered with industrial customers and sales teams to design tailored technical pilots that supported $100K–$1M+ engagements",
             "Demonstrated IBM enterprise software to highlight its strengths against customer need focusing on Maximo, App Connect, and API Connect",
             "Led team initiatives to prioritize and delegate tasks based on strategic client impact and the probability of increasing revenue",
             "Orchestrated the deployment of OpenShift, IBM Cloud Paks, and open source technologies to facilitate high-stakes POCs and pilots",
@@ -70,7 +70,7 @@
         {
           "type": "bullet",
           "data": [
-            "Distilled abstract architectures into small components that developers can implement as compelling POCs",
+            "Distilled abstract architectures into actionable components, enabling developers to build compelling proofs of concept for public sector and healthcare customers.",
             "Provisioned and maintained scalable public and private cloud apps using VMs, and OpenShift",
             "Steered a cross-functional team in requirements gathering, prioritization and execution using an agile framework to deliver an internal React/Node.js/MongoDB app for organizing the catalog of existing POCs",
             "Constructed robust front ends, web servers, and integration components to support enterprise workflows using React, Node.js, and Python"
@@ -127,6 +127,7 @@
               "content": [
                 "AI chatbots for natural-language data queries",
                 "Vector search (Azure Cosmos DB)",
+                "RAG & embeddings",
                 "AI agents for test automation (Pi Agent)",
                 "AI agent integration & interoperability (MCP & A2A)",
                 "Technical pilots & proofs of concept",
@@ -153,10 +154,12 @@
                 "Microsoft Azure & IBM Cloud",
                 "Docker & Podman",
                 "Kubernetes, OpenShift & IBM Cloud Paks",
+                "Helm & GitOps",
+                "OCS storage",
                 "Maximo, App Connect & API Connect",
                 "Terraform & Ansible",
                 "Linux administration (server, desktop)",
-                "MongoDB, Cosmos DB, CouchDB/Cloudant",
+                "MongoDB, Cosmos DB, CouchDB/Cloudant, SQL",
                 "Kafka, MQ & MQTT",
                 "Proxmox & QEMU",
                 "Nebula (Defined Networking)"
